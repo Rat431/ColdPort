@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Rat431 development | MIT License | SPDX-License-Identifier: MIT | See LICENSE. -->
+<ui version="4.0">
+ <class>MainWindow</class>
+ <widget class="QMainWindow" name="MainWindow">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>1390</width><height>690</height></rect></property>
+  <property name="minimumSize"><size><width>760</width><height>480</height></size></property>
+  <property name="windowTitle"><string>ColdPort</string></property>
+  <widget class="QWidget" name="centralwidget">
+   <layout class="QVBoxLayout" name="mainLayout">
+    <property name="spacing"><number>12</number></property>
+    <property name="leftMargin"><number>18</number></property><property name="topMargin"><number>16</number></property><property name="rightMargin"><number>18</number></property><property name="bottomMargin"><number>12</number></property>
+    <item><layout class="QHBoxLayout" name="headerLayout">
+     <item><layout class="QVBoxLayout" name="headingLayout">
+      <item><widget class="QLabel" name="heading"><property name="text"><string>ColdPort</string></property><property name="styleSheet"><string notr="true">font-size: 24px; font-weight: 600;</string></property></widget></item>
+      <item><widget class="QLabel" name="subtitle"><property name="text"><string>Manage local TCP and UDP forwarding rules</string></property></widget></item>
+     </layout></item>
+     <item><spacer name="headerSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="addButton"><property name="text"><string>+ New rule</string></property><property name="minimumSize"><size><width>110</width><height>34</height></size></property></widget></item>
+    </layout></item>
+    <item><layout class="QHBoxLayout" name="statsLayout">
+     <item><widget class="QGroupBox" name="rulesCard"><property name="title"><string>Active rules</string></property><layout class="QVBoxLayout" name="rulesCardLayout"><item><widget class="QLabel" name="activeLabel"><property name="text"><string>0 / 0</string></property><property name="styleSheet"><string notr="true">font-size: 21px; font-weight: 600;</string></property></widget></item></layout></widget></item>
+     <item><widget class="QGroupBox" name="sessionCard"><property name="title"><string>Active sessions</string></property><layout class="QVBoxLayout" name="sessionCardLayout"><item><widget class="QLabel" name="sessionLabel"><property name="text"><string>0</string></property><property name="styleSheet"><string notr="true">font-size: 21px; font-weight: 600;</string></property></widget></item></layout></widget></item>
+     <item><widget class="QGroupBox" name="upCard"><property name="title"><string>To destination</string></property><layout class="QVBoxLayout" name="upCardLayout"><item><widget class="QLabel" name="upLabel"><property name="text"><string>0 B</string></property><property name="styleSheet"><string notr="true">font-size: 21px; font-weight: 600;</string></property></widget></item></layout></widget></item>
+     <item><widget class="QGroupBox" name="downCard"><property name="title"><string>To clients</string></property><layout class="QVBoxLayout" name="downCardLayout"><item><widget class="QLabel" name="downLabel"><property name="text"><string>0 B</string></property><property name="styleSheet"><string notr="true">font-size: 21px; font-weight: 600;</string></property></widget></item></layout></widget></item>
+    </layout></item>
+    <item><layout class="QHBoxLayout" name="commandLayout">
+     <item><widget class="QPushButton" name="editButton"><property name="text"><string>Edit</string></property></widget></item>
+     <item><widget class="QPushButton" name="removeButton"><property name="text"><string>Remove</string></property></widget></item>
+     <item><widget class="QPushButton" name="clearRulesButton"><property name="enabled"><bool>false</bool></property><property name="text"><string>Clear all rules</string></property><property name="toolTip"><string>Stop and permanently remove every forwarding rule.</string></property></widget></item>
+     <item><widget class="QPushButton" name="startButton"><property name="text"><string>Start</string></property></widget></item>
+     <item><widget class="QPushButton" name="internetButton"><property name="text"><string>Internet access (UPnP)…</string></property></widget></item>
+     <item><widget class="QPushButton" name="stopButton"><property name="text"><string>Stop</string></property></widget></item>
+     <item><spacer name="commandSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item>
+     <item><widget class="QPushButton" name="startAllButton"><property name="text"><string>Start all</string></property></widget></item>
+     <item><widget class="QPushButton" name="stopAllButton"><property name="text"><string>Stop all</string></property></widget></item>
+    </layout></item>
+    <item><widget class="QSplitter" name="splitter">
+     <property name="orientation"><enum>Qt::Vertical</enum></property><property name="childrenCollapsible"><bool>false</bool></property>
+     <widget class="QTableWidget" name="rulesTable">
+      <property name="selectionMode"><enum>QAbstractItemView::SingleSelection</enum></property><property name="selectionBehavior"><enum>QAbstractItemView::SelectRows</enum></property><property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property><property name="alternatingRowColors"><bool>true</bool></property><property name="showGrid"><bool>false</bool></property>
+      <column><property name="text"><string>Rule</string></property></column><column><property name="text"><string>Protocol</string></property></column><column><property name="text"><string>Listen on</string></property></column><column><property name="text"><string>Destination</string></property></column><column><property name="text"><string>Auto-start</string></property></column><column><property name="text"><string>Status</string></property></column><column><property name="text"><string>Sessions</string></property></column><column><property name="text"><string>Sent</string></property></column><column><property name="text"><string>Received</string></property></column><column><property name="text"><string>Ignored</string></property></column><column><property name="text"><string>Failed / dropped</string></property></column><column><property name="text"><string>Traffic/s</string></property></column>
+     </widget>
+     <widget class="QWidget" name="logPanel"><layout class="QVBoxLayout" name="logLayout"><property name="leftMargin"><number>0</number></property><property name="rightMargin"><number>0</number></property><property name="bottomMargin"><number>0</number></property>
+      <item><layout class="QHBoxLayout" name="logHeader"><item><widget class="QLabel" name="logTitle"><property name="text"><string>Activity log</string></property><property name="styleSheet"><string notr="true">font-weight: 600;</string></property></widget></item><item><spacer name="logSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>40</width><height>20</height></size></property></spacer></item><item><widget class="QPushButton" name="saveLogButton"><property name="text"><string>Save log…</string></property></widget></item><item><widget class="QPushButton" name="clearLogButton"><property name="text"><string>Clear</string></property></widget></item></layout></item>
+      <item><widget class="QPlainTextEdit" name="logEdit"><property name="readOnly"><bool>true</bool></property><property name="maximumBlockCount"><number>2000</number></property><property name="placeholderText"><string>Listener and source IP events will appear here. Source logging is configured per rule; burst events may be suppressed.</string></property></widget></item>
+     </layout></widget>
+    </widget></item>
+    <item><widget class="QLabel" name="securityLabel"><property name="text"><string>Local-only by default. Use 0.0.0.0 or :: only when external access is intended.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   </layout>
+  </widget>
+  <widget class="QMenuBar" name="menubar">
+   <widget class="QMenu" name="menuFile"><property name="title"><string>&amp;File</string></property><addaction name="actionImport"/><addaction name="actionExport"/><addaction name="separator"/><addaction name="actionQuit"/></widget>
+   <widget class="QMenu" name="menuOptions"><property name="title"><string>&amp;Options</string></property><addaction name="actionTray"/><addaction name="actionHideOnClose"/><addaction name="separator"/><addaction name="actionEnableLogging"/></widget>
+   <widget class="QMenu" name="menuHelp"><property name="title"><string>&amp;Help</string></property><addaction name="actionAbout"/></widget>
+   <addaction name="menuFile"/><addaction name="menuOptions"/><addaction name="menuHelp"/>
+  </widget>
+  <widget class="QStatusBar" name="statusbar"/>
+  <action name="actionImport"><property name="text"><string>Import rules…</string></property></action>
+  <action name="actionExport"><property name="text"><string>Export rules…</string></property></action>
+  <action name="actionQuit"><property name="text"><string>Quit</string></property></action>
+  <action name="actionTray"><property name="text"><string>Hide to system tray</string></property></action>
+  <action name="actionHideOnClose"><property name="text"><string>Minimize to tray on close</string></property><property name="checkable"><bool>true</bool></property></action>
+  <action name="actionEnableLogging">
+   <property name="text"><string>Enable activity logging</string></property>
+   <property name="checkable"><bool>true</bool></property>
+   <property name="checked"><bool>true</bool></property>
+   <property name="toolTip"><string>Enable all ColdPort activity and source IP logging. Traffic counters are unaffected.</string></property>
+  </action>
+  <action name="actionAbout"><property name="text"><string>About</string></property></action>
+ </widget>
+ <resources/><connections/>
+</ui>

@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "rules": [
+    {
+      "name": "Local web relay",
+      "protocol": "TCP",
+      "listenAddress": "127.0.0.1",
+      "listenPort": 8080,
+      "targetHost": "192.168.1.10",
+      "targetPort": 80,
+      "autoStart": false,
+      "udpTimeout": 60,
+      "ignoredSources": [
+        "192.168.1.50",
+        "10.0.0.0/24",
+        "2001:db8::/32"
+      ],
+      "logSourceIp": true
+    },
+    {
+      "name": "Local UDP relay",
+      "protocol": "UDP",
+      "listenAddress": "127.0.0.1",
+      "listenPort": 5353,
+      "targetHost": "192.168.1.20",
+      "targetPort": 53,
+      "autoStart": false,
+      "udpTimeout": 60,
+      "ignoredSources": [],
+      "logSourceIp": true
+    }
+  ]
+}

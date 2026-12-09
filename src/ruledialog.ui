@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!-- Copyright (c) 2026 Rat431 development | MIT License | SPDX-License-Identifier: MIT | See LICENSE. -->
+<ui version="4.0">
+ <class>RuleDialog</class>
+ <widget class="QDialog" name="RuleDialog">
+  <property name="geometry"><rect><x>0</x><y>0</y><width>480</width><height>810</height></rect></property>
+  <property name="minimumSize"><size><width>440</width><height>0</height></size></property>
+  <property name="windowTitle"><string>Forwarding rule</string></property>
+  <layout class="QVBoxLayout" name="dialogLayout">
+   <property name="spacing"><number>12</number></property><property name="leftMargin"><number>18</number></property><property name="rightMargin"><number>18</number></property><property name="topMargin"><number>16</number></property>
+   <item><widget class="QLabel" name="dialogTitle"><property name="text"><string>Configure forwarding</string></property><property name="styleSheet"><string notr="true">font-size: 20px; font-weight: 600;</string></property></widget></item>
+   <item><widget class="QCheckBox" name="vpnModeCheck"><property name="text"><string>VPN adapter mode</string></property></widget></item>
+   <item><layout class="QHBoxLayout" name="vpnLayout"><item><widget class="QLabel" name="vpnAdapterLabel"><property name="text"><string>VPN adapter</string></property></widget></item><item><widget class="QComboBox" name="vpnAdapterCombo"><property name="sizeAdjustPolicy"><enum>QComboBox::AdjustToMinimumContentsLengthWithIcon</enum></property><property name="minimumContentsLength"><number>20</number></property></widget></item></layout></item>
+   <item><layout class="QHBoxLayout" name="vpnAddressLayout"><item><widget class="QLabel" name="vpnAddressLabel"><property name="text"><string>VPN bind IP</string></property></widget></item><item><widget class="QComboBox" name="vpnAddressCombo"/></item><item><widget class="QPushButton" name="refreshAdaptersButton"><property name="text"><string>Refresh</string></property></widget></item></layout></item>
+   <item><widget class="QCheckBox" name="piaAutoCheck"><property name="text"><string>Optional: automatically follow PIA assigned port</string></property></widget></item>
+   <item><widget class="QLabel" name="vpnHint"><property name="wordWrap"><bool>true</bool></property><property name="text"><string>Select your VPN tunnel adapter and enter the port assigned by your VPN provider. No UPnP is needed.</string></property></widget></item>
+   <item><layout class="QFormLayout" name="formLayout">
+    <item row="0" column="0"><widget class="QLabel" name="nameLabel"><property name="text"><string>Rule name</string></property><property name="buddy"><cstring>nameEdit</cstring></property></widget></item><item row="0" column="1"><widget class="QLineEdit" name="nameEdit"><property name="maxLength"><number>100</number></property></widget></item>
+    <item row="1" column="0"><widget class="QLabel" name="protocolLabel"><property name="text"><string>Protocol</string></property></widget></item><item row="1" column="1"><widget class="QComboBox" name="protocolCombo"><item><property name="text"><string>TCP</string></property></item><item><property name="text"><string>UDP</string></property></item></widget></item>
+    <item row="2" column="0"><widget class="QLabel" name="listenAddressLabel"><property name="text"><string>Listen IP</string></property></widget></item><item row="2" column="1"><widget class="QComboBox" name="listenCombo"><property name="editable"><bool>true</bool></property><item><property name="text"><string>127.0.0.1</string></property></item><item><property name="text"><string>0.0.0.0</string></property></item><item><property name="text"><string>::1</string></property></item><item><property name="text"><string>::</string></property></item></widget></item>
+    <item row="3" column="0"><widget class="QLabel" name="listenPortLabel"><property name="text"><string>Listen port</string></property></widget></item><item row="3" column="1"><widget class="QLineEdit" name="listenPortEdit"><property name="text"><string>8080</string></property></widget></item>
+    <item row="4" column="0"><widget class="QLabel" name="targetHostLabel"><property name="text"><string>Target IP / host</string></property></widget></item><item row="4" column="1"><widget class="QLineEdit" name="targetEdit"><property name="placeholderText"><string>192.168.1.10 or example.local</string></property></widget></item>
+    <item row="5" column="0"><widget class="QLabel" name="targetPortLabel"><property name="text"><string>Target port</string></property></widget></item><item row="5" column="1"><widget class="QLineEdit" name="targetPortEdit"><property name="text"><string>80</string></property></widget></item>
+    <item row="6" column="0"><widget class="QLabel" name="timeoutLabel"><property name="text"><string>UDP idle timeout (s)</string></property></widget></item><item row="6" column="1"><widget class="QLineEdit" name="timeoutEdit"><property name="text"><string>60</string></property></widget></item>
+    <item row="7" column="0"><widget class="QLabel" name="maxSessionsLabel"><property name="text"><string>Maximum sessions</string></property></widget></item><item row="7" column="1"><widget class="QLineEdit" name="maxSessionsEdit"><property name="text"><string>4096</string></property><property name="toolTip"><string>1–16384 TCP clients or UDP peers; limited by OS resources.</string></property></widget></item>
+    <item row="8" column="0"><widget class="QLabel" name="tcpBufferLabel"><property name="text"><string>TCP queue (KiB)</string></property></widget></item><item row="8" column="1"><widget class="QLineEdit" name="tcpBufferEdit"><property name="text"><string>64</string></property><property name="toolTip"><string>16–1024 KiB per read/write queue; up to four queues per TCP session.</string></property></widget></item>
+   </layout></item>
+   <item><widget class="QGroupBox" name="ignoredSourcesGroup">
+    <property name="title"><string>Ignored source IP addresses</string></property>
+    <layout class="QVBoxLayout" name="ignoreLayout">
+     <item><widget class="QLabel" name="ignoreHint"><property name="text"><string>Drop traffic from listed clients (TCP and UDP). Add one IP or CIDR at a time. Empty = allow all.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+     <item><layout class="QHBoxLayout" name="ignoreEntryLayout">
+      <item><widget class="QLineEdit" name="ignoreEntryEdit"><property name="placeholderText"><string>192.168.1.50 or 10.0.0.0/24</string></property><property name="toolTip"><string>IPv4, IPv6 or CIDR. No hostnames or zone identifiers.</string></property></widget></item>
+      <item><widget class="QPushButton" name="addIgnoreButton"><property name="text"><string>Add</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+     </layout></item>
+     <item><widget class="QListWidget" name="ignoredSourcesList"><property name="minimumSize"><size><width>0</width><height>110</height></size></property><property name="selectionMode"><enum>QAbstractItemView::ExtendedSelection</enum></property><property name="editTriggers"><set>QAbstractItemView::NoEditTriggers</set></property><property name="alternatingRowColors"><bool>true</bool></property></widget></item>
+     <item><layout class="QHBoxLayout" name="ignoreActionsLayout">
+      <item><widget class="QLabel" name="ignoreCountLabel"><property name="text"><string>0 entries</string></property></widget></item>
+      <item><spacer name="ignoreSpacer"><property name="orientation"><enum>Qt::Horizontal</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>10</height></size></property></spacer></item>
+      <item><widget class="QPushButton" name="removeIgnoreButton"><property name="text"><string>Remove selected</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+      <item><widget class="QPushButton" name="clearIgnoreButton"><property name="text"><string>Clear all</string></property><property name="autoDefault"><bool>false</bool></property></widget></item>
+     </layout></item>
+    </layout>
+   </widget></item>
+   <item><widget class="QCheckBox" name="logSourceIpCheck"><property name="text"><string>Log source IP addresses and ports</string></property><property name="checked"><bool>true</bool></property><property name="toolTip"><string>Log accepted clients, new UDP peers, ignored sources and capacity rejections. Limited to 32 source events per reporting interval; excess events are counted. No packet payloads.</string></property></widget></item>
+   <item><widget class="QCheckBox" name="autoStartCheck"><property name="text"><string>Start this rule when the application launches</string></property></widget></item>
+   <item><widget class="QLabel" name="hintLabel"><property name="text"><string>TCP supports hostnames; UDP requires a numeric IP.</string></property><property name="wordWrap"><bool>true</bool></property></widget></item>
+   <item><spacer name="verticalSpacer"><property name="orientation"><enum>Qt::Vertical</enum></property><property name="sizeHint" stdset="0"><size><width>20</width><height>20</height></size></property></spacer></item>
+   <item><widget class="QDialogButtonBox" name="buttonBox"><property name="standardButtons"><set>QDialogButtonBox::Cancel|QDialogButtonBox::Ok</set></property></widget></item>
+  </layout>
+ </widget>
+ <resources/><connections/>
+</ui>

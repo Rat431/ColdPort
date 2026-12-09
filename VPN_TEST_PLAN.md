@@ -1,0 +1,11 @@
+<!-- Copyright (c) 2026 Rat431 development | MIT License | SPDX-License-Identifier: MIT -->
+# Generic VPN integration test plan (Windows)
+
+1. Use a provider/client or your own VPN gateway that permits inbound port forwarding. Connect. Find the assigned/mapped **local tunnel port** and public VPN endpoint; they can be different if the gateway translates ports.
+2. Add a TCP rule with VPN adapter mode checked and the optional PIA checkbox unchecked. Refresh and choose the correct tunnel interface. Select Automatic or an explicit tunnel IP; set Listen port to the local tunnel port, destination 127.0.0.1:19090. Use `python tools/load_test.py echo --port 19090` for a local test service.
+3. Start the rule. Verify the table's actual VPN endpoint, and `Get-NetTCPConnection -LocalPort <port>` in PowerShell. No wildcard listener should be created. Check a different host on an external network against the VPN public endpoint and public port. Confirm an actual echo response, source IP logs and counters. Scope firewall permission to the correct interface/protocol.
+4. Stop the VPN or disable the adapter. When the interface/address becomes unavailable, the rule should stop sessions and show Waiting for VPN, without binding to Ethernet or Wi-Fi. Reconnect with the same adapter ID; automatic IP mode should recover when unambiguous. For explicit IP mode, if the address changes, stop and edit the rule. Some clients retain adapter addresses on disconnect, so this test does not establish a kill switch; use the VPN's kill switch and firewall.
+5. Test UDP separately with a UDP echo service and external datagram sender, if the VPN supports inbound UDP. Verify the response and filtering.
+6. Test the same port for both TCP and UDP using separate rules; same-protocol duplicate bindings should fail. Check invalid ports, missing adapter, multiple addresses, and import/export round-trip.
+7. Optional: enable automatic PIA port discovery and repeat the existing PIA_TEST_PLAN.md (the controls are now under generic VPN adapter mode). Without this checkbox, no piactl process is required.
+8. Run the existing load test on an authorized endpoint, compare throughput and memory against v1.6. No benchmark or live VPN interoperability is asserted by this plan.
